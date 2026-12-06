@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import { A, Dialog, Icon, ThemeProvider, useTheme, useV7, waLink } from './core';
 import { CDP } from './cdp-i18n';
+import { scanRelief, startRelief } from './relief';
 import { siWhatsapp } from 'simple-icons';
 
 const NAV = [
@@ -262,6 +263,14 @@ function Shell({ children }) {
 
     // Close the menu on any navigation.
     useEffect(() => router.on('navigate', () => setMenu(false)), []);
+
+    // Couche de mouvement : branchée une fois, puis recollectée à chaque page
+    // parce qu'Inertia remplace le contenu sans remonter le Layout.
+    useEffect(() => startRelief(), []);
+    useEffect(() => {
+        const id = window.setTimeout(scanRelief, 0);
+        return () => window.clearTimeout(id);
+    }, [url]);
 
     // After an in-page anchor navigation (e.g. /#contact), move focus there.
     useEffect(() => {

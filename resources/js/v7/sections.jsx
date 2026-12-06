@@ -10,7 +10,7 @@ export function Hero() {
     const { L } = useV7();
     return (
         <section id="accueil" className="f-hero" style={{ position: 'relative', minHeight: 760, display: 'flex', alignItems: 'flex-end', overflow: 'hidden', background: '#0B090B' }}>
-            <Img src={img('yassahero')} alt={L.heroAlt} pos="center 40%" sizes="100vw" priority className="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+            <Img src={img('yassahero')} alt={L.heroAlt} pos="center 40%" sizes="100vw" priority className="f-relief-hero" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
             <div aria-hidden="true" className="hide-mob" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(11,9,11,.92) 0%, rgba(11,9,11,.78) 38%, rgba(11,9,11,.3) 66%, rgba(11,9,11,.05) 100%)' }} />
             <div aria-hidden="true" className="hide-mob" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(0deg, rgba(11,9,11,.9) 0%, rgba(11,9,11,.25) 38%, rgba(11,9,11,0) 60%)' }} />
             <div aria-hidden="true" className="only-mob" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(0deg, rgba(11,9,11,.96) 0%, rgba(11,9,11,.88) 48%, rgba(11,9,11,.35) 78%, rgba(11,9,11,.15) 100%)' }} />
@@ -19,12 +19,10 @@ export function Hero() {
                     <span className="hide-mob" style={{ flex: 'none', padding: '8px 14px', borderRadius: 999, background: 'rgba(255,255,255,.1)', border: '1px solid rgba(255,255,255,.18)', fontSize: 12, fontWeight: 700, letterSpacing: '.08em' }}>{L.heroBadge}</span>
                     <span style={{ flex: 'none', padding: '8px 14px', borderRadius: 999, background: '#FE5000', color: '#0B090B', fontSize: 12, fontWeight: 700, letterSpacing: '.08em' }}>DOUALA · YAOUNDÉ</span>
                 </div>
-                <h1 className="f-h1">
-                    {L.h1a}
-                    <br />
-                    {L.h1b}
-                    <br />
-                    <span style={{ color: '#FE5000' }}>{L.h1c}</span>
+                <h1 className="f-h1 f-relief-h1">
+                    <span className="f-hl">{L.h1a}</span>
+                    <span className="f-hl">{L.h1b}</span>
+                    <span className="f-hl" style={{ color: '#FE5000' }}>{L.h1c}</span>
                 </h1>
                 <p className="f-lead f-herolead" style={{ marginTop: 24, maxWidth: 580, color: 'rgba(247,243,238,.88)' }}>{L.heroLead}</p>
                 <div className="f-herobtns" style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 32 }}>
@@ -86,7 +84,7 @@ export function Difference({ headingLevel = 'h2' }) {
                         ))}
                     </ul>
                 </div>
-                <div className="f-card" style={{ position: 'relative', height: 460, overflow: 'hidden', background: '#2a2420' }}>
+                <div className="f-card f-relief-card" style={{ position: 'relative', height: 460, overflow: 'hidden', background: '#2a2420' }}>
                     <Img src={img('bang1')} alt={L.s2alt} pos="center 40%" />
                     <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(0deg, rgba(11,9,11,.85) 0%, rgba(11,9,11,0) 55%)' }} />
                     <div style={{ position: 'absolute', left: 28, right: 28, bottom: 24, color: '#F7F3EE', fontFamily: "'Clash Display', sans-serif", fontSize: 22, fontWeight: 600, lineHeight: 1.3 }}>{L.s2quote}</div>
@@ -100,7 +98,7 @@ export function Difference({ headingLevel = 'h2' }) {
 export function ExpertiseCard({ e, index, onOpen, priority = false }) {
     const { L } = useV7();
     return (
-        <article className="f-card f-panel f-hover f-tile" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+        <article className="f-card f-panel f-hover f-tile f-relief-tile" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
             <div className="f-media" style={{ height: 200 }}>
                 <Img src={e.cover_image} alt={`${L.provisional} : ${e.title}`} pos={e.cover_position} sizes="(max-width: 767px) 100vw, 33vw" priority={priority} />
                 <span style={{ position: 'absolute', top: 16, left: 16, width: 44, height: 44, borderRadius: 12, background: '#FE5000', color: '#0B090B', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -462,7 +460,7 @@ export function Abroad() {
     return (
         <section id="etranger" className="f-sec f-wrap" aria-labelledby="s-abroad">
             <div className="f-card" style={{ position: 'relative', overflow: 'hidden', minHeight: 440, display: 'flex', alignItems: 'center', background: '#0B090B' }}>
-                <Img src={img('akwa')} alt={L.s9alt} className="" sizes="100vw" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+                <Img src={img('akwa')} alt={L.s9alt} className="f-relief-par" sizes="100vw" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
                 <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(11,9,11,.95) 0%, rgba(11,9,11,.8) 55%, rgba(11,9,11,.3) 100%)' }} />
                 <div className="f-pad" style={{ position: 'relative', padding: 56, maxWidth: 640, color: '#F7F3EE' }}>
                     <div className="f-eye" style={{ color: '#FE5000' }}>{L.s9eye}</div>
@@ -493,7 +491,7 @@ export function ArticleCard({ post }) {
         </>
     );
     return (
-        <article className="f-card f-panel f-hover f-tile" style={{ overflow: 'hidden' }}>
+        <article className="f-card f-panel f-hover f-tile f-relief-tile" style={{ overflow: 'hidden' }}>
             {post.slug ? (
                 <A href={`/conseils/${post.slug}`} style={{ color: 'inherit', display: 'block' }}>
                     {inner}

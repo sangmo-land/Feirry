@@ -313,3 +313,74 @@ textarea.f-input { height: auto; min-height: 104px; padding: 14px 16px; resize: 
     .f-lang button { width: 38px !important; }
 }
 .f-choice:disabled:hover { border-color: var(--v-line-strong); }
+
+/* =====================================================================
+   RELIEF — couche de mouvement
+   Aucune image, aucune librairie : uniquement transform et opacity, les
+   deux propriétés que le navigateur compose sur le GPU. Tout est annulé
+   si le visiteur a demandé moins d'animations.
+   ===================================================================== */
+
+.f-hero { perspective: 1400px; perspective-origin: 50% 38%; }
+
+.f-relief-hero {
+    will-change: transform;
+    transform-origin: 50% 45%;
+    transform: scale(1.12);
+}
+
+/* Les trois lignes du titre montent en décalé au chargement. */
+.f-relief-h1 .f-hl {
+    display: block;
+    animation: f-rise .85s cubic-bezier(.16, .84, .3, 1) both;
+}
+.f-relief-h1 .f-hl:nth-child(2) { animation-delay: .09s; }
+.f-relief-h1 .f-hl:nth-child(3) { animation-delay: .18s; }
+
+@keyframes f-rise {
+    from { opacity: 0; transform: translate3d(0, 26px, 0); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* Visuel de section : pivote vers le lecteur en entrant dans l'écran. */
+.f-relief-card {
+    will-change: transform;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+}
+
+/* Bandeau en parallaxe lent. */
+.f-relief-par { will-change: transform; }
+
+/* Cartes inclinables (expertises, conseils). La lueur orange suit le
+   curseur ; --rx et --ry sont posées par relief.js. */
+.f-relief-tile {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform .45s cubic-bezier(.2, .7, .3, 1), border-color .3s ease;
+}
+.f-relief-tile img { transition: transform .45s cubic-bezier(.2, .7, .3, 1); }
+
+.f-relief-tile::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .35s ease;
+    background: radial-gradient(260px circle at var(--rx, 50%) var(--ry, 50%), rgba(254, 80, 0, .16), transparent 68%);
+}
+@media (hover: hover) {
+    .f-relief-tile:hover::after { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .f-hero { perspective: none; }
+    .f-relief-hero,
+    .f-relief-card,
+    .f-relief-par,
+    .f-relief-tile,
+    .f-relief-tile img { transform: none !important; transition: none !important; }
+    .f-relief-h1 .f-hl { animation: none; }
+    .f-relief-tile::after { display: none; }
+}

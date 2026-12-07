@@ -33,7 +33,10 @@ class V7Controller extends Controller
             'expertises' => $this->expertiseList(),
             'projects' => $this->projectList(),
             'offers' => $this->offerList(),
-            'posts' => $this->postList(3),
+            // Six : la section Conseils de l'accueil affiche six cartes. En deçà,
+            // les places non servies retombent sur les annonces « À paraître »
+            // codées dans i18n, alors que l'article existe et est publié.
+            'posts' => $this->postList(6),
             'campaign' => $this->campaignData(),
         ]);
     }

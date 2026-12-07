@@ -26,6 +26,17 @@ class ServiceForm
         'clipboard-check' => 'Contrôle',
         'shield-check' => 'Sécurité',
         'layers' => 'Structure',
+        // Icônes déjà utilisées par les métiers en ligne : sans elles,
+        // l'enregistrement du formulaire échoue à la validation.
+        'map' => 'Carte / foncier',
+        'drill' => 'Forage / géotechnique',
+        'cube' => 'Volume 3D',
+        'eye' => 'Œil / contrôle',
+        'level' => 'Niveau',
+        'grid' => 'Trame / plan',
+        'doc' => 'Document',
+        'pin' => 'Repère',
+        'user' => 'Personne',
     ];
 
     public static function configure(Schema $schema): Schema

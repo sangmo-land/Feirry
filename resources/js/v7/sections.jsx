@@ -100,11 +100,10 @@ export function ExpertiseCard({ e, index, onOpen, priority = false }) {
     return (
         <article className="f-card f-panel f-hover f-tile f-relief-tile" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
             <div className="f-media" style={{ height: 200 }}>
-                <Img src={e.cover_image} alt={`${L.provisional} : ${e.title}`} pos={e.cover_position} sizes="(max-width: 767px) 100vw, 33vw" priority={priority} />
+                <Img src={e.cover_image} alt={e.title} pos={e.cover_position} sizes="(max-width: 767px) 100vw, 33vw" priority={priority} />
                 <span style={{ position: 'absolute', top: 16, left: 16, width: 44, height: 44, borderRadius: 12, background: '#FE5000', color: '#0B090B', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <Icon name={e.icon} size={22} />
                 </span>
-                <span className="f-pill" style={{ top: 16, right: 16, fontSize: 11 }}>{L.provisional}</span>
             </div>
             <div style={{ padding: 24, display: 'flex', flexDirection: 'column', flex: 1 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
@@ -137,9 +136,8 @@ export function ExpertiseModal({ e, onClose }) {
             {e && (
                 <>
                     <div style={{ position: 'relative', height: 220 }} className="f-media">
-                        <Img src={e.cover_image} alt={`${L.provisional} : ${e.title}`} pos={e.cover_position} />
+                        <Img src={e.cover_image} alt={e.title} pos={e.cover_position} />
                         <CloseButton overlay onClick={onClose} label={L.closeFiche} />
-                        <span className="f-pill" style={{ left: 16, bottom: 16 }}>{L.provisional}</span>
                     </div>
                     <div className="f-pad" style={{ padding: 32 }}>
                         <div className="f-eye">{e.family}</div>
@@ -460,7 +458,7 @@ export function Abroad() {
     return (
         <section id="etranger" className="f-sec f-wrap" aria-labelledby="s-abroad">
             <div className="f-card" style={{ position: 'relative', overflow: 'hidden', minHeight: 440, display: 'flex', alignItems: 'center', background: '#0B090B' }}>
-                <Img src={img('akwa')} alt={L.s9alt} className="f-relief-par" sizes="100vw" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+                <Img src={img('diaspora')} alt={L.s9alt} className="f-relief-par" sizes="100vw" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
                 <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(11,9,11,.95) 0%, rgba(11,9,11,.8) 55%, rgba(11,9,11,.3) 100%)' }} />
                 <div className="f-pad" style={{ position: 'relative', padding: 56, maxWidth: 640, color: '#F7F3EE' }}>
                     <div className="f-eye" style={{ color: '#FE5000' }}>{L.s9eye}</div>

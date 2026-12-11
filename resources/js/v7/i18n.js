@@ -77,8 +77,8 @@ const FR = {
     cdpThanksText: { consultation: 'Votre demande de consultation est enregistrée. FEIRRY vous contacte pour étudier votre dossier et convenir d’un rendez-vous.', visit: 'Votre demande de visite technique est enregistrée. FEIRRY vous contacte pour convenir d’une date ; aucune date n’est fixée à ce stade.' },
     cdpPageTitle: 'Un coup de pouce pour lancer votre projet.', cdpHow: 'Comment ça marche', cdpHowSteps: ['Vous choisissez un parcours et déposez votre demande pendant une session ouverte.', 'L’équipe FEIRRY étudie votre demande selon les conditions de la session.', 'Nous vous recontactons pour convenir d’un rendez-vous ou d’une visite.'],
     s9eye: 'À l’étranger', s9title: 'Vous vivez à l’étranger ? Construisez au pays, sereinement.',
-    s9lead: 'Rendez-vous en visio, photos et vidéos du chantier, un interlocuteur unique sur place : vous suivez chaque étape depuis votre téléphone.', s9cta: 'Parler à un conseiller', s9alt: 'Ferraillage sur un chantier à Douala',
-    s10eye: 'Conseils & actualités', s10title: 'Construire en connaissance de cause.', s10lead: 'Des guides pratiques pour préparer votre projet. Premiers articles en préparation.',
+    s9lead: 'Rendez-vous en visio, photos et vidéos du chantier, un interlocuteur unique sur place : vous suivez chaque étape depuis votre téléphone.', s9cta: 'Parler à un conseiller', s9alt: 'Villa en cours de finition sur un chantier FEIRRY à Douala',
+    s10eye: 'Conseils & actualités', s10title: 'Construire en connaissance de cause.', s10lead: 'Des guides pratiques pour préparer votre projet, du choix du terrain à la remise des clés.',
     upcoming: [
         ['bona', 'center 50%', 'Terrain', 'Achat d’un terrain au Cameroun et bornage : les vérifications à faire avant de payer', 'achat-terrain-cameroun-bornage'],
         ['logb', 'center 50%', 'Technique', 'Sondage géotechnique : pourquoi faire un sondage géotechnique avant de construire ?', 'sondage-geotechnique'],
@@ -216,8 +216,8 @@ const EN = {
     cdpThanksText: { consultation: 'Your consultation request is recorded. FEIRRY will contact you to review your file and arrange a meeting.', visit: 'Your technical visit request is recorded. FEIRRY will contact you to agree a date; no date is set at this stage.' },
     cdpPageTitle: 'A helping hand to start your project.', cdpHow: 'How it works', cdpHowSteps: ['Choose a path and submit your request during an open session.', 'The FEIRRY team reviews your request under the session’s terms.', 'We get back to you to arrange a meeting or a visit.'],
     s9eye: 'Living abroad', s9title: 'Living abroad? Build back home with peace of mind.',
-    s9lead: 'Video meetings, photos and videos of the site, and one point of contact on the ground: follow every stage from your phone.', s9cta: 'Talk to an advisor', s9alt: 'Steel reinforcement on a building site in Douala',
-    s10eye: 'Advice & news', s10title: 'Build with your eyes open.', s10lead: 'Practical guides to prepare your project. First articles in preparation.',
+    s9lead: 'Video meetings, photos and videos of the site, and one point of contact on the ground: follow every stage from your phone.', s9cta: 'Talk to an advisor', s9alt: 'A villa being finished on a FEIRRY site in Douala',
+    s10eye: 'Advice & news', s10title: 'Build with your eyes open.', s10lead: 'Practical guides to prepare your project, from choosing the land to the handover.',
     upcoming: [
         ['bona', 'center 50%', 'Land', 'Buying land in Cameroon and boundary survey: the checks to make before you pay', 'achat-terrain-cameroun-bornage'],
         ['logb', 'center 50%', 'Technical', 'Geotechnical survey: why carry one out before building?', 'sondage-geotechnique'],

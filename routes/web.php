@@ -147,3 +147,16 @@ Route::get('/admin/fichiers/{type}/{id}/{index}', \App\Http\Controllers\Admin\Le
     ->middleware('web')
     ->whereNumber(['id', 'index'])
     ->name('admin.lead-file');
+
+/*
+| Aperçu de travail de la page d'accueil V8. Page statique, non indexée,
+| servie par une route parce que le serveur ne sert pas les fichiers .html
+| posés dans public/. À retirer une fois l'aperçu validé ou abandonné.
+*/
+Route::get('/apercu-v8', function () {
+    $file = public_path('apercu-v8.html');
+
+    abort_unless(is_file($file), 404);
+
+    return response()->file($file, ['Content-Type' => 'text/html; charset=utf-8']);
+})->name('apercu.v8');

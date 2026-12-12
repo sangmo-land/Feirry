@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>FEIRRY — aperçu V8</title>
+<style>
+@font-face{font-family:'Clash Display';src:url('/fonts/clash/ClashDisplay-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Clash Display';src:url('/fonts/clash/ClashDisplay-Semibold.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Clash Display';src:url('/fonts/clash/ClashDisplay-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Manrope';src:url('/build/assets/manrope-latin-400-normal-PaqtzbVb.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Manrope';src:url('/build/assets/manrope-latin-500-normal-BYYD-dBL.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Manrope';src:url('/build/assets/manrope-latin-700-normal-BZp_XxE4.woff2') format('woff2');font-weight:700;font-display:swap}
+
+:root{
+  --ink:#0B090B; --paper:#F7F3EE; --orange:#FE5000; --on-orange:#140600;
+  --muted:#B9B2AB; --line:rgba(247,243,238,.14); --card:#141114;
+  --sp-1:8px; --sp-2:16px; --sp-3:24px; --sp-4:40px; --sp-5:64px; --sp-6:96px;
+  --dur:260ms; --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);
+  font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.dsp{font-family:'Clash Display','Space Grotesk',system-ui,sans-serif;font-weight:600;line-height:1.04;letter-spacing:-.02em;margin:0}
+p{margin:0}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:4px}
+
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+@media(max-width:600px){.wrap{width:min(1180px,100% - 32px)}}
+
+/* ---------- barre de progression ---------- */
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 50%;
+  background:var(--orange);z-index:60;will-change:transform}
+
+/* ---------- navigation ---------- */
+nav{position:sticky;top:0;z-index:50;background:rgba(11,9,11,.72);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line)}
+.navin{display:flex;align-items:center;gap:var(--sp-3);height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Clash Display',sans-serif;font-weight:700;
+  letter-spacing:.06em;font-size:15px;text-decoration:none}
+.mark{width:22px;height:22px;background:var(--orange);position:relative;overflow:hidden;border-radius:3px;flex:none}
+.mark::after{content:'';position:absolute;inset:-20%;background:var(--paper);
+  width:34%;transform:rotate(38deg);left:33%}
+.navlinks{display:none;gap:var(--sp-3);margin-left:auto;font-size:14px}
+.navlinks a{text-decoration:none;color:var(--muted);padding:10px 4px;min-height:44px;display:inline-flex;align-items:center;
+  transition:color var(--dur) var(--ease)}
+.navlinks a:hover{color:var(--paper)}
+@media(min-width:880px){.navlinks{display:flex}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;
+  border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;
+  transition:transform var(--dur) var(--ease),background var(--dur) var(--ease),color var(--dur) var(--ease)}
+.btn-p{background:var(--orange);color:var(--on-orange)}
+.btn-p:hover{transform:translateY(-2px)}
+.btn-g{border-color:var(--line);color:var(--paper)}
+.btn-g:hover{border-color:var(--paper);transform:translateY(-2px)}
+.nav .btn{margin-left:auto}
+.navin .btn{margin-left:auto}
+@media(min-width:880px){.navin .btn{margin-left:0}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:92svh;display:flex;align-items:flex-end;padding-block:var(--sp-5) var(--sp-4);overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.hero-bg::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(11,9,11,.82) 0%,rgba(11,9,11,.5) 38%,rgba(11,9,11,.93) 88%,var(--ink) 100%)}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{display:flex;flex-wrap:wrap;gap:var(--sp-1);margin-bottom:var(--sp-3)}
+.tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
+  padding:7px 13px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.tag-o{background:var(--orange);color:var(--on-orange);border-color:transparent}
+h1{font-size:clamp(2.5rem,9vw,5.6rem);max-width:15ch}
+h1 .accent{color:var(--orange)}
+.lede{margin-top:var(--sp-3);max-width:52ch;font-size:clamp(1rem,2.4vw,1.2rem);color:#E6E0D9}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--sp-4)}
+.sig{margin-top:var(--sp-4);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- bande de preuve ---------- */
+.proof{border-block:1px solid var(--line);background:#0E0C0E}
+.proof-g{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line)}
+@media(min-width:880px){.proof-g{grid-template-columns:repeat(4,1fr)}}
+.stat{background:#0E0C0E;padding:var(--sp-3) var(--sp-2)}
+.stat b{display:block;font-family:'Clash Display',sans-serif;font-size:clamp(1.1rem,3vw,1.5rem);font-weight:600}
+.stat span{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+
+/* ---------- sections ---------- */
+section{padding-block:var(--sp-6)}
+.kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);font-weight:700;margin-bottom:var(--sp-2)}
+h2{font-size:clamp(1.9rem,5.2vw,3.2rem);max-width:20ch}
+h2 .accent{color:var(--orange)}
+.sub{margin-top:var(--sp-2);max-width:56ch;color:var(--muted)}
+
+/* ---------- révélation au défilement ---------- */
+.reveal-sec{position:relative;background:#0E0C0E;border-block:1px solid var(--line)}
+.reveal-grid{display:grid;gap:var(--sp-4);align-items:center}
+@media(min-width:880px){.reveal-grid{grid-template-columns:1fr 1fr;gap:var(--sp-5)}}
+.reveal-frame{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:6px;background:#161216}
+.reveal-frame img{width:100%;height:100%;object-fit:cover;
+  clip-path:inset(var(--cut,0%) 0 0 0);transition:clip-path 90ms linear}
+.reveal-steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-2)}
+.reveal-steps li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;
+  padding:14px 0;border-top:1px solid var(--line);opacity:.4;transition:opacity 300ms var(--ease)}
+.reveal-steps li.on{opacity:1}
+.reveal-steps b{font-family:'Clash Display',sans-serif;color:var(--orange);font-size:13px;letter-spacing:.1em}
+.reveal-steps p{font-size:15px}
+.reveal-steps span{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+
+/* ---------- accordéon métiers ---------- */
+.acc{margin-top:var(--sp-4);border-top:1px solid var(--line)}
+.acc-item{border-bottom:1px solid var(--line)}
+.acc-btn{width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;
+  display:grid;grid-template-columns:auto 1fr auto;gap:var(--sp-2);align-items:center;
+  padding:22px 4px;min-height:64px;position:relative;transition:color var(--dur) var(--ease)}
+.acc-btn::before{content:'';position:absolute;left:-4px;right:-4px;top:0;bottom:0;background:var(--orange);
+  transform:scaleX(0);transform-origin:0 50%;transition:transform 320ms var(--ease);z-index:-1}
+.acc-item{position:relative;isolation:isolate}
+.acc-btn:hover::before,.acc-btn[aria-expanded="true"]::before{transform:scaleX(1)}
+.acc-btn:hover,.acc-btn[aria-expanded="true"]{color:var(--on-orange)}
+.acc-btn:hover .num,.acc-btn[aria-expanded="true"] .num{color:var(--on-orange)}
+.num{font-family:'Clash Display',sans-serif;font-size:13px;color:var(--orange);letter-spacing:.08em;transition:color var(--dur) var(--ease)}
+.acc-ttl{font-family:'Clash Display',sans-serif;font-weight:600;font-size:clamp(1.05rem,3.4vw,1.6rem)}
+.chev{width:18px;height:18px;flex:none;transition:transform 320ms var(--ease)}
+.acc-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows 340ms var(--ease)}
+.acc-item.open .acc-panel{grid-template-rows:1fr}
+.acc-inner{overflow:hidden}
+.acc-body{display:grid;gap:var(--sp-2);padding:0 4px 24px}
+@media(min-width:760px){.acc-body{grid-template-columns:1.2fr 1fr;align-items:start;gap:var(--sp-3)}}
+.acc-body p{color:var(--muted)}
+.acc-body img{border-radius:6px;aspect-ratio:16/10;object-fit:cover;width:100%}
+
+/* ---------- projets ---------- */
+.grid{display:grid;gap:var(--sp-2);margin-top:var(--sp-4)}
+@media(min-width:720px){.grid{grid-template-columns:repeat(2,1fr);gap:var(--sp-3)}}
+.pcard{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:8px;
+  overflow:hidden;transition:transform var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.pcard:hover{transform:translateY(-4px);border-color:rgba(254,80,0,.55)}
+.pmedia{aspect-ratio:16/10;overflow:hidden;background:#1a161a}
+.pmedia img{width:100%;height:100%;object-fit:cover;transition:transform 600ms var(--ease)}
+.pcard:hover .pmedia img{transform:scale(1.04)}
+.pbody{padding:var(--sp-2) var(--sp-2) 22px}
+.pbody h3{font-size:1.1rem;line-height:1.25}
+.pmeta{margin-top:8px;font-size:13px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+.chip{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--orange)}
+
+/* ---------- méthode ---------- */
+.steps{counter-reset:s;display:grid;gap:0;margin-top:var(--sp-4);border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:auto 1fr;gap:var(--sp-2);padding:22px 0;border-bottom:1px solid var(--line)}
+@media(min-width:760px){.step{grid-template-columns:70px 1fr 1fr;gap:var(--sp-3);align-items:baseline}}
+.step b{font-family:'Clash Display',sans-serif;color:var(--orange);font-size:14px}
+.step h3{font-size:1.05rem}
+.step p{color:var(--muted);font-size:15px}
+
+/* ---------- final ---------- */
+.final{background:var(--orange);color:var(--on-orange);text-align:center}
+.final h2{color:var(--on-orange);margin-inline:auto;max-width:18ch}
+.final .btn-dark{background:var(--on-orange);color:var(--paper);margin-top:var(--sp-3)}
+footer{padding-block:var(--sp-4);border-top:1px solid var(--line);font-size:13px;color:var(--muted);
+  display:flex;flex-wrap:wrap;gap:var(--sp-2);justify-content:space-between;align-items:center}
+
+/* ---------- apparition ---------- */
+.fade{opacity:0;transform:translateY(22px);transition:opacity 620ms var(--ease),transform 620ms var(--ease)}
+.fade.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:1ms!important}
+  .fade{opacity:1;transform:none}
+  .reveal-frame img{clip-path:none!important}
+  .reveal-steps li{opacity:1}
+  #prog{display:none}
+}
+</style>
+</head>
+<body>
+<div id="prog" aria-hidden="true"></div>
+
+<nav>
+  <div class="wrap navin">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>FEIRRY</a>
+    <div class="navlinks">
+      <a href="#expertises">Expertises</a>
+      <a href="#projets">Projets</a>
+      <a href="#methode">Méthode</a>
+      <a href="#conseils">Conseils</a>
+    </div>
+    <a class="btn btn-p" href="#contact">Mon projet</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <img src="/storage/v7/heroimmeuble-1280.webp" alt="" width="1280" height="720" fetchpriority="high">
+  </div>
+  <div class="wrap">
+    <div class="eyebrow">
+      <span class="tag">Conception · Construction · Design</span>
+      <span class="tag tag-o">Douala · Yaoundé</span>
+    </div>
+    <h1>On conçoit. On construit.<br><span class="accent">Vous emménagez.</span></h1>
+    <p class="lede">Architecture, ingénierie, design et construction : FEIRRY vous accompagne de la première idée à la remise des clés.</p>
+    <div class="cta">
+      <a class="btn btn-p" href="#contact">Démarrer mon projet</a>
+      <a class="btn btn-g" href="#expertises">Découvrir nos expertises</a>
+    </div>
+    <p class="sig">Shaping a brighter tomorrow</p>
+  </div>
+</header>
+
+<div class="proof">
+  <div class="wrap">
+    <div class="proof-g">
+      <div class="stat"><b>Depuis 2021</b><span>Créée en janvier 2021</span></div>
+      <div class="stat"><b>Douala · Yaoundé</b><span>Siège au Carrefour BP Cité</span></div>
+      <div class="stat"><b>De l'étude aux clés</b><span>Une étape ou tout le projet</span></div>
+      <div class="stat"><b>3D avant travaux</b><span>Vous validez avant de construire</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="reveal-sec" id="revele">
+  <div class="wrap">
+    <p class="kicker fade">Notre différence</p>
+    <h2 class="fade">Du terrain nu <span class="accent">au dernier coup de pinceau.</span></h2>
+    <p class="sub fade">Le même regard suit votre projet d'un bout à l'autre. Faites défiler : le bâtiment monte avec vous.</p>
+    <div class="reveal-grid" style="margin-top:var(--sp-5)">
+      <div class="reveal-frame" id="frame">
+        <img src="/storage/projects/covers/nefertiti-tower.webp" alt="Immeuble mixte sous-sol + R+8 à Akwa, conçu par FEIRRY" loading="lazy" width="1050" height="1400">
+      </div>
+      <ol class="reveal-steps" id="rsteps">
+        <li><b>01</b><p>Le terrain<span>Faisabilité, limites, ce que la parcelle permet vraiment.</span></p></li>
+        <li><b>02</b><p>Le sol<span>Sondage géotechnique avant la moindre fondation.</span></p></li>
+        <li><b>03</b><p>Les plans<span>Architecture et structure, calculées pour être construites.</span></p></li>
+        <li><b>04</b><p>Le chantier<span>Gros œuvre puis finitions, tous corps d'état.</span></p></li>
+        <li><b>05</b><p>Les clés<span>Visite finale, levée des réserves, remise des clés.</span></p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="expertises">
+  <div class="wrap">
+    <p class="kicker fade">Nos expertises</p>
+    <h2 class="fade">Un savoir-faire technique, <span class="accent">avant d'être une façade.</span></h2>
+    <p class="sub fade">Six familles d'expertise. Vous nous confiez une étape précise ou l'ensemble du projet.</p>
+    <div class="acc fade" id="acc"></div>
+  </div>
+</section>
+
+<section id="projets" style="background:#0E0C0E;border-block:1px solid var(--line)">
+  <div class="wrap">
+    <p class="kicker fade">Projets</p>
+    <h2 class="fade">Conception <span class="accent">et réalisation.</span></h2>
+    <p class="sub fade">Quatre projets récents. La fiche complète de chacun est en ligne.</p>
+    <div class="grid" id="grid"></div>
+    <p style="margin-top:var(--sp-4)"><a class="btn btn-g" href="/projets">Voir tous les projets</a></p>
+  </div>
+</section>
+
+<section id="methode">
+  <div class="wrap">
+    <p class="kicker fade">Notre méthode</p>
+    <h2 class="fade">De l'étude préliminaire <span class="accent">à la remise des clés.</span></h2>
+    <p class="sub fade">Cinq étapes, chacune validée avec vous avant de passer à la suivante.</p>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section id="conseils" style="background:#0E0C0E;border-block:1px solid var(--line)">
+  <div class="wrap">
+    <p class="kicker fade">Conseils</p>
+    <h2 class="fade">Construire <span class="accent">en connaissance de cause.</span></h2>
+    <p class="sub fade">Des guides pratiques pour préparer votre projet, du choix du terrain à la remise des clés.</p>
+    <p style="margin-top:var(--sp-3)"><a class="btn btn-g" href="/conseils">Lire les conseils</a></p>
+  </div>
+</section>
+
+<section class="final" id="contact">
+  <div class="wrap">
+    <h2>Et votre projet, on le commence quand ?</h2>
+    <a class="btn btn-dark" href="/contact">Parler de mon projet</a>
+  </div>
+</section>
+
+<div class="wrap"><footer>
+  <span>FEIRRY Construction Designs · Douala · Yaoundé</span>
+  <span style="letter-spacing:.2em;text-transform:uppercase;font-size:11px">Shaping a brighter tomorrow</span>
+</footer></div>
+
+<script>
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* --- métiers --- */
+const METIERS=[
+ ['01','Foncier et faisabilité','Avant-projet',"Trouver et vérifier le bon terrain, puis savoir ce qu'il permet.",'/storage/v7/foncier-1280.webp'],
+ ['02','Géotechnique','Études de sol','Connaître le sol pour concevoir des fondations adaptées.','/storage/v7/geotechnique-1280.webp'],
+ ['03','Architecture et ingénierie','Conception','Des plans au calcul de la structure, un projet prêt à construire.','/storage/v7/architecture-1280.webp'],
+ ['04','Design et visualisation 3D','Visualisation','Voir votre projet en images avant de construire.','/storage/v7/design-1280.webp'],
+ ['05','Construction et finitions','Réalisation','Du terrassement aux finitions, tous corps d’état.','/storage/v7/chantier-1280.webp'],
+ ['06','Contrôle, coordination et expertise','Suivi','Un regard indépendant sur le chantier et sur les ouvrages.','/storage/v7/controle-1280.webp'],
+];
+document.getElementById('acc').innerHTML = METIERS.map(([n,t,k,d,img],i)=>`
+ <div class="acc-item" id="ai${i}">
+  <button class="acc-btn" aria-expanded="false" aria-controls="ap${i}">
+    <span class="num">${n}</span>
+    <span class="acc-ttl">${t}</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+  <div class="acc-panel" id="ap${i}" role="region">
+    <div class="acc-inner"><div class="acc-body">
+      <div><p style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);font-weight:700;margin-bottom:8px">${k}</p><p>${d}</p></div>
+      <img src="${img}" alt="${t}" loading="lazy" width="1280" height="800">
+    </div></div>
+  </div>
+ </div>`).join('');
+
+document.querySelectorAll('.acc-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const item=b.closest('.acc-item'), open=b.getAttribute('aria-expanded')==='true';
+    document.querySelectorAll('.acc-item').forEach(x=>{x.classList.remove('open');x.querySelector('.acc-btn').setAttribute('aria-expanded','false');});
+    if(!open){item.classList.add('open');b.setAttribute('aria-expanded','true');}
+  });
+});
+
+/* --- projets --- */
+const PROJETS=[
+ ['Nefertiti Tower, immeuble mixte sous-sol + R+8','Akwa, Douala','Conçu','/storage/projects/covers/nefertiti-tower.webp','/projets/nefertiti-tower-akwa'],
+ ['Immeuble mixte R+6 avec sous-sol','Kribi, région du Sud','Conçu','/storage/projects/covers/immeuble-r6-kribi.webp','/projets/immeuble-r6-kribi'],
+ ['Duplex familial','Bonabéri, Douala','Conçu','/storage/projects/covers/duplex-bonaberi.webp','/projets/duplex-bonaberi'],
+ ['Villa T4 de plain-pied','Yassa, Douala','Conçu','/storage/projects/covers/villa-t4-yassa.webp','/projets/villa-t4-yassa'],
+];
+document.getElementById('grid').innerHTML = PROJETS.map(([t,l,s,img,href])=>`
+ <a class="pcard fade" href="${href}">
+   <div class="pmedia"><img src="${img}" alt="${t}, ${l}" loading="lazy" width="1280" height="800"></div>
+   <div class="pbody"><span class="chip">${s}</span><h3 style="margin-top:6px">${t}</h3><p class="pmeta">${l}</p></div>
+ </a>`).join('');
+
+/* --- méthode --- */
+const ETAPES=[
+ ['01','Écoute et terrain','Rendez-vous, visite du terrain et vérification de ce qu’il permet.'],
+ ['02','Études techniques','Topographie, étude de sol et calcul de la structure.'],
+ ['03','Conception et 3D','Plans, images 3D et chiffrage, validés avec vous.'],
+ ['04','Construction','Gros œuvre puis finitions, avec des points d’avancement réguliers.'],
+ ['05','Réception','Visite finale, levée des réserves et remise des clés.'],
+];
+document.getElementById('steps').innerHTML = ETAPES.map(([n,t,d])=>`
+ <div class="step fade"><b>${n}</b><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+/* --- apparition --- */
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -12% 0px'});
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+
+/* --- barre de progression + révélation --- */
+const prog=document.getElementById('prog'), sec=document.getElementById('revele'),
+      frame=document.getElementById('frame'), steps=[...document.querySelectorAll('#rsteps li')];
+let tick=false;
+function onScroll(){
+  const h=document.documentElement;
+  prog.style.transform='scaleX('+(h.scrollTop/(h.scrollHeight-h.clientHeight||1))+')';
+  if(!RM){
+    const r=sec.getBoundingClientRect(), vh=innerHeight;
+    const p=Math.min(1,Math.max(0,(vh*0.85-r.top)/(r.height*0.75)));
+    frame.style.setProperty('--cut',(100-p*100).toFixed(1)+'%');
+    const k=Math.min(steps.length-1,Math.floor(p*steps.length));
+    steps.forEach((li,i)=>li.classList.toggle('on',p>0.02&&i<=k));
+  }
+  tick=false;
+}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll);}},{passive:true});
+onScroll();
+</script>
+</body>
+</html>

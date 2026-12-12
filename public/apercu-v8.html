@@ -134,7 +134,9 @@ h2 .accent{color:var(--orange)}
 .acc-kick{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);font-weight:700;margin-bottom:8px}
 .acc-btn[aria-expanded="true"] + .acc-panel .acc-kick{color:var(--orange)}
 .pbody h3{margin-top:6px}
-.acc-body img{border-radius:6px;aspect-ratio:16/10;object-fit:cover;width:100%}
+.acc-body>*{min-width:0}
+.reveal-grid>*,.grid>*,.step>*{min-width:0}
+.acc-body img{border-radius:6px;aspect-ratio:16/10;object-fit:cover;width:100%;max-height:240px}
 
 /* ---------- projets ---------- */
 .grid{display:grid;gap:var(--sp-2);margin-top:var(--sp-4)}

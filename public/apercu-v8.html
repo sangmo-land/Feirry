@@ -131,6 +131,9 @@ h2 .accent{color:var(--orange)}
 .acc-body{display:grid;gap:var(--sp-2);padding:0 4px 24px}
 @media(min-width:760px){.acc-body{grid-template-columns:1.2fr 1fr;align-items:start;gap:var(--sp-3)}}
 .acc-body p{color:var(--muted)}
+.acc-kick{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);font-weight:700;margin-bottom:8px}
+.acc-btn[aria-expanded="true"] + .acc-panel .acc-kick{color:var(--orange)}
+.pbody h3{margin-top:6px}
 .acc-body img{border-radius:6px;aspect-ratio:16/10;object-fit:cover;width:100%}
 
 /* ---------- projets ---------- */
@@ -163,13 +166,13 @@ footer{padding-block:var(--sp-4);border-top:1px solid var(--line);font-size:13px
   display:flex;flex-wrap:wrap;gap:var(--sp-2);justify-content:space-between;align-items:center}
 
 /* ---------- apparition ---------- */
-.fade{opacity:0;transform:translateY(22px);transition:opacity 620ms var(--ease),transform 620ms var(--ease)}
-.fade.in{opacity:1;transform:none}
+.js-anim .fade{opacity:0;transform:translateY(22px);transition:opacity 620ms var(--ease),transform 620ms var(--ease)}
+.js-anim .fade.in{opacity:1;transform:none}
 
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition-duration:1ms!important}
-  .fade{opacity:1;transform:none}
+  .js-anim .fade{opacity:1;transform:none}
   .reveal-frame img{clip-path:none!important}
   .reveal-steps li{opacity:1}
   #prog{display:none}
@@ -247,7 +250,86 @@ footer{padding-block:var(--sp-4);border-top:1px solid var(--line);font-size:13px
     <p class="kicker fade">Nos expertises</p>
     <h2 class="fade">Un savoir-faire technique, <span class="accent">avant d'être une façade.</span></h2>
     <p class="sub fade">Six familles d'expertise. Vous nous confiez une étape précise ou l'ensemble du projet.</p>
-    <div class="acc fade" id="acc"></div>
+    <div class="acc fade" id="acc">
+ <div class="acc-item">
+  <button class="acc-btn" aria-expanded="false" aria-controls="ap0" id="ab0">
+    <span class="num">01</span>
+    <span class="acc-ttl">Foncier et faisabilité</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+  <div class="acc-panel" id="ap0" role="region" aria-labelledby="ab0">
+    <div class="acc-inner"><div class="acc-body">
+      <div><p class="acc-kick">Avant-projet</p><p>Trouver et vérifier le bon terrain, puis savoir ce qu'il permet.</p></div>
+      <img src="/storage/v7/foncier-1280.webp" alt="Foncier et faisabilité" loading="lazy" width="1280" height="800">
+    </div></div>
+  </div>
+ </div>
+ <div class="acc-item">
+  <button class="acc-btn" aria-expanded="false" aria-controls="ap1" id="ab1">
+    <span class="num">02</span>
+    <span class="acc-ttl">Géotechnique</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+  <div class="acc-panel" id="ap1" role="region" aria-labelledby="ab1">
+    <div class="acc-inner"><div class="acc-body">
+      <div><p class="acc-kick">Études de sol</p><p>Connaître le sol pour concevoir des fondations adaptées.</p></div>
+      <img src="/storage/v7/geotechnique-1280.webp" alt="Géotechnique" loading="lazy" width="1280" height="800">
+    </div></div>
+  </div>
+ </div>
+ <div class="acc-item">
+  <button class="acc-btn" aria-expanded="false" aria-controls="ap2" id="ab2">
+    <span class="num">03</span>
+    <span class="acc-ttl">Architecture et ingénierie</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+  <div class="acc-panel" id="ap2" role="region" aria-labelledby="ab2">
+    <div class="acc-inner"><div class="acc-body">
+      <div><p class="acc-kick">Conception</p><p>Des plans au calcul de la structure, un projet prêt à construire.</p></div>
+      <img src="/storage/v7/architecture-1280.webp" alt="Architecture et ingénierie" loading="lazy" width="1280" height="800">
+    </div></div>
+  </div>
+ </div>
+ <div class="acc-item">
+  <button class="acc-btn" aria-expanded="false" aria-controls="ap3" id="ab3">
+    <span class="num">04</span>
+    <span class="acc-ttl">Design et visualisation 3D</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+  <div class="acc-panel" id="ap3" role="region" aria-labelledby="ab3">
+    <div class="acc-inner"><div class="acc-body">
+      <div><p class="acc-kick">Visualisation</p><p>Voir votre projet en images avant de construire.</p></div>
+      <img src="/storage/v7/design-1280.webp" alt="Design et visualisation 3D" loading="lazy" width="1280" height="800">
+    </div></div>
+  </div>
+ </div>
+ <div class="acc-item">
+  <button class="acc-btn" aria-expanded="false" aria-controls="ap4" id="ab4">
+    <span class="num">05</span>
+    <span class="acc-ttl">Construction et finitions</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+  <div class="acc-panel" id="ap4" role="region" aria-labelledby="ab4">
+    <div class="acc-inner"><div class="acc-body">
+      <div><p class="acc-kick">Réalisation</p><p>Du terrassement aux finitions, tous corps d’état.</p></div>
+      <img src="/storage/v7/chantier-1280.webp" alt="Construction et finitions" loading="lazy" width="1280" height="800">
+    </div></div>
+  </div>
+ </div>
+ <div class="acc-item">
+  <button class="acc-btn" aria-expanded="false" aria-controls="ap5" id="ab5">
+    <span class="num">06</span>
+    <span class="acc-ttl">Contrôle, coordination et expertise</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+  <div class="acc-panel" id="ap5" role="region" aria-labelledby="ab5">
+    <div class="acc-inner"><div class="acc-body">
+      <div><p class="acc-kick">Suivi</p><p>Un regard indépendant sur le chantier et sur les ouvrages.</p></div>
+      <img src="/storage/v7/controle-1280.webp" alt="Contrôle, coordination et expertise" loading="lazy" width="1280" height="800">
+    </div></div>
+  </div>
+ </div>
+</div>
   </div>
 </section>
 
@@ -256,7 +338,24 @@ footer{padding-block:var(--sp-4);border-top:1px solid var(--line);font-size:13px
     <p class="kicker fade">Projets</p>
     <h2 class="fade">Conception <span class="accent">et réalisation.</span></h2>
     <p class="sub fade">Quatre projets récents. La fiche complète de chacun est en ligne.</p>
-    <div class="grid" id="grid"></div>
+    <div class="grid" id="grid">
+ <a class="pcard fade" href="/projets/nefertiti-tower-akwa">
+   <div class="pmedia"><img src="/storage/projects/covers/nefertiti-tower.webp" alt="Nefertiti Tower, immeuble mixte sous-sol + R+8, Akwa, Douala" loading="lazy" width="1280" height="800"></div>
+   <div class="pbody"><span class="chip">Conçu</span><h3>Nefertiti Tower, immeuble mixte sous-sol + R+8</h3><p class="pmeta">Akwa, Douala</p></div>
+ </a>
+ <a class="pcard fade" href="/projets/immeuble-r6-kribi">
+   <div class="pmedia"><img src="/storage/projects/covers/immeuble-r6-kribi.webp" alt="Immeuble mixte R+6 avec sous-sol, Kribi, région du Sud" loading="lazy" width="1280" height="800"></div>
+   <div class="pbody"><span class="chip">Conçu</span><h3>Immeuble mixte R+6 avec sous-sol</h3><p class="pmeta">Kribi, région du Sud</p></div>
+ </a>
+ <a class="pcard fade" href="/projets/duplex-bonaberi">
+   <div class="pmedia"><img src="/storage/projects/covers/duplex-bonaberi.webp" alt="Duplex familial, Bonabéri, Douala" loading="lazy" width="1280" height="800"></div>
+   <div class="pbody"><span class="chip">Conçu</span><h3>Duplex familial</h3><p class="pmeta">Bonabéri, Douala</p></div>
+ </a>
+ <a class="pcard fade" href="/projets/villa-t4-yassa">
+   <div class="pmedia"><img src="/storage/projects/covers/villa-t4-yassa.webp" alt="Villa T4 de plain-pied, Yassa, Douala" loading="lazy" width="1280" height="800"></div>
+   <div class="pbody"><span class="chip">Conçu</span><h3>Villa T4 de plain-pied</h3><p class="pmeta">Yassa, Douala</p></div>
+ </a>
+</div>
     <p style="margin-top:var(--sp-4)"><a class="btn btn-g" href="/projets">Voir tous les projets</a></p>
   </div>
 </section>
@@ -266,7 +365,13 @@ footer{padding-block:var(--sp-4);border-top:1px solid var(--line);font-size:13px
     <p class="kicker fade">Notre méthode</p>
     <h2 class="fade">De l'étude préliminaire <span class="accent">à la remise des clés.</span></h2>
     <p class="sub fade">Cinq étapes, chacune validée avec vous avant de passer à la suivante.</p>
-    <div class="steps" id="steps"></div>
+    <div class="steps" id="steps">
+ <div class="step fade"><b>01</b><h3>Écoute et terrain</h3><p>Rendez-vous, visite du terrain et vérification de ce qu’il permet.</p></div>
+ <div class="step fade"><b>02</b><h3>Études techniques</h3><p>Topographie, étude de sol et calcul de la structure.</p></div>
+ <div class="step fade"><b>03</b><h3>Conception et 3D</h3><p>Plans, images 3D et chiffrage, validés avec vous.</p></div>
+ <div class="step fade"><b>04</b><h3>Construction</h3><p>Gros œuvre puis finitions, avec des points d’avancement réguliers.</p></div>
+ <div class="step fade"><b>05</b><h3>Réception</h3><p>Visite finale, levée des réserves et remise des clés.</p></div>
+</div>
   </div>
 </section>
 
@@ -291,87 +396,7 @@ footer{padding-block:var(--sp-4);border-top:1px solid var(--line);font-size:13px
   <span style="letter-spacing:.2em;text-transform:uppercase;font-size:11px">Shaping a brighter tomorrow</span>
 </footer></div>
 
-<script>
-const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+<script src="/apercu-v8.js" defer></script>
 
-/* --- métiers --- */
-const METIERS=[
- ['01','Foncier et faisabilité','Avant-projet',"Trouver et vérifier le bon terrain, puis savoir ce qu'il permet.",'/storage/v7/foncier-1280.webp'],
- ['02','Géotechnique','Études de sol','Connaître le sol pour concevoir des fondations adaptées.','/storage/v7/geotechnique-1280.webp'],
- ['03','Architecture et ingénierie','Conception','Des plans au calcul de la structure, un projet prêt à construire.','/storage/v7/architecture-1280.webp'],
- ['04','Design et visualisation 3D','Visualisation','Voir votre projet en images avant de construire.','/storage/v7/design-1280.webp'],
- ['05','Construction et finitions','Réalisation','Du terrassement aux finitions, tous corps d’état.','/storage/v7/chantier-1280.webp'],
- ['06','Contrôle, coordination et expertise','Suivi','Un regard indépendant sur le chantier et sur les ouvrages.','/storage/v7/controle-1280.webp'],
-];
-document.getElementById('acc').innerHTML = METIERS.map(([n,t,k,d,img],i)=>`
- <div class="acc-item" id="ai${i}">
-  <button class="acc-btn" aria-expanded="false" aria-controls="ap${i}">
-    <span class="num">${n}</span>
-    <span class="acc-ttl">${t}</span>
-    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-  </button>
-  <div class="acc-panel" id="ap${i}" role="region">
-    <div class="acc-inner"><div class="acc-body">
-      <div><p style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);font-weight:700;margin-bottom:8px">${k}</p><p>${d}</p></div>
-      <img src="${img}" alt="${t}" loading="lazy" width="1280" height="800">
-    </div></div>
-  </div>
- </div>`).join('');
-
-document.querySelectorAll('.acc-btn').forEach(b=>{
-  b.addEventListener('click',()=>{
-    const item=b.closest('.acc-item'), open=b.getAttribute('aria-expanded')==='true';
-    document.querySelectorAll('.acc-item').forEach(x=>{x.classList.remove('open');x.querySelector('.acc-btn').setAttribute('aria-expanded','false');});
-    if(!open){item.classList.add('open');b.setAttribute('aria-expanded','true');}
-  });
-});
-
-/* --- projets --- */
-const PROJETS=[
- ['Nefertiti Tower, immeuble mixte sous-sol + R+8','Akwa, Douala','Conçu','/storage/projects/covers/nefertiti-tower.webp','/projets/nefertiti-tower-akwa'],
- ['Immeuble mixte R+6 avec sous-sol','Kribi, région du Sud','Conçu','/storage/projects/covers/immeuble-r6-kribi.webp','/projets/immeuble-r6-kribi'],
- ['Duplex familial','Bonabéri, Douala','Conçu','/storage/projects/covers/duplex-bonaberi.webp','/projets/duplex-bonaberi'],
- ['Villa T4 de plain-pied','Yassa, Douala','Conçu','/storage/projects/covers/villa-t4-yassa.webp','/projets/villa-t4-yassa'],
-];
-document.getElementById('grid').innerHTML = PROJETS.map(([t,l,s,img,href])=>`
- <a class="pcard fade" href="${href}">
-   <div class="pmedia"><img src="${img}" alt="${t}, ${l}" loading="lazy" width="1280" height="800"></div>
-   <div class="pbody"><span class="chip">${s}</span><h3 style="margin-top:6px">${t}</h3><p class="pmeta">${l}</p></div>
- </a>`).join('');
-
-/* --- méthode --- */
-const ETAPES=[
- ['01','Écoute et terrain','Rendez-vous, visite du terrain et vérification de ce qu’il permet.'],
- ['02','Études techniques','Topographie, étude de sol et calcul de la structure.'],
- ['03','Conception et 3D','Plans, images 3D et chiffrage, validés avec vous.'],
- ['04','Construction','Gros œuvre puis finitions, avec des points d’avancement réguliers.'],
- ['05','Réception','Visite finale, levée des réserves et remise des clés.'],
-];
-document.getElementById('steps').innerHTML = ETAPES.map(([n,t,d])=>`
- <div class="step fade"><b>${n}</b><h3>${t}</h3><p>${d}</p></div>`).join('');
-
-/* --- apparition --- */
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -12% 0px'});
-document.querySelectorAll('.fade').forEach(el=>io.observe(el));
-
-/* --- barre de progression + révélation --- */
-const prog=document.getElementById('prog'), sec=document.getElementById('revele'),
-      frame=document.getElementById('frame'), steps=[...document.querySelectorAll('#rsteps li')];
-let tick=false;
-function onScroll(){
-  const h=document.documentElement;
-  prog.style.transform='scaleX('+(h.scrollTop/(h.scrollHeight-h.clientHeight||1))+')';
-  if(!RM){
-    const r=sec.getBoundingClientRect(), vh=innerHeight;
-    const p=Math.min(1,Math.max(0,(vh*0.85-r.top)/(r.height*0.75)));
-    frame.style.setProperty('--cut',(100-p*100).toFixed(1)+'%');
-    const k=Math.min(steps.length-1,Math.floor(p*steps.length));
-    steps.forEach((li,i)=>li.classList.toggle('on',p>0.02&&i<=k));
-  }
-  tick=false;
-}
-addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll);}},{passive:true});
-onScroll();
-</script>
 </body>
 </html>

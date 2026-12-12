@@ -160,3 +160,11 @@ Route::get('/apercu-v8', function () {
 
     return response()->file($file, ['Content-Type' => 'text/html; charset=utf-8']);
 })->name('apercu.v8');
+
+Route::get('/apercu-v8.js', function () {
+    $file = public_path('apercu-v8.js');
+
+    abort_unless(is_file($file), 404);
+
+    return response()->file($file, ['Content-Type' => 'application/javascript; charset=utf-8']);
+})->name('apercu.v8.js');

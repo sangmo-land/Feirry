@@ -67,7 +67,7 @@ nav{position:sticky;top:0;z-index:50;background:rgba(11,9,11,.72);backdrop-filte
 .hero-bg{position:absolute;inset:0;z-index:0}
 .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
 .hero-bg::after{content:'';position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(11,9,11,.82) 0%,rgba(11,9,11,.5) 38%,rgba(11,9,11,.93) 88%,var(--ink) 100%)}
+  background:linear-gradient(180deg,rgba(11,9,11,.50) 0%,rgba(11,9,11,.22) 18%,rgba(11,9,11,.80) 36%,rgba(11,9,11,.93) 52%,rgba(11,9,11,.97) 80%,var(--ink) 100%)}
 .hero .wrap{position:relative;z-index:2}
 .eyebrow{display:flex;flex-wrap:wrap;gap:var(--sp-1);margin-bottom:var(--sp-3)}
 .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
@@ -77,6 +77,8 @@ h1{font-size:clamp(2.5rem,9vw,5.6rem);max-width:15ch}
 h1 .accent{color:var(--orange)}
 .lede{margin-top:var(--sp-3);max-width:52ch;font-size:clamp(1rem,2.4vw,1.2rem);color:#E6E0D9}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--sp-4)}
+.scrollcue{display:inline-block;width:1px;height:26px;margin-right:14px;vertical-align:-8px;background:linear-gradient(180deg,var(--orange),transparent);animation:cue 2.4s var(--ease) infinite}
+@keyframes cue{0%,100%{opacity:.25;transform:translateY(-4px)}50%{opacity:1;transform:translateY(4px)}}
 .sig{margin-top:var(--sp-4);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
 
 /* ---------- bande de preuve ---------- */
@@ -212,7 +214,7 @@ footer{padding-block:var(--sp-4);border-top:1px solid var(--line);font-size:13px
       <a class="btn btn-p" href="#contact">Démarrer mon projet</a>
       <a class="btn btn-g" href="#expertises">Découvrir nos expertises</a>
     </div>
-    <p class="sig">Shaping a brighter tomorrow</p>
+    <p class="sig"><span class="scrollcue" aria-hidden="true"></span>Shaping a brighter tomorrow</p>
   </div>
 </header>
 
